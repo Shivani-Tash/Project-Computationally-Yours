@@ -59,3 +59,7 @@ Because architectural designs are never experienced exactly as intended, all str
 **Where we differ.** She has spent years studying environmental psychology professionally, while the author approaches it through design. She has lived through the consequences of a city dominated by Brutalist architecture, while the author is examining those possibilities from the present. She creates work as a warning from the future, while the author uses that imagined future to question the present.
 
 **Where we differ.** She knows what it is like to grow up surrounded by architectural monotony while the author has only imagined it. She has spent years studying environmental psychology professionally and understands human behaviour through psychological assessments, while the author studies it through articles and reports online. She sees the future consequences of today's architecture as lived reality, whereas the author sees them as a possibility.
+
+## G · Interlocutor
+
+[The five metaphors, the one kept, and what was wrong with the rest are in metaphors.md](metaphors.md)
