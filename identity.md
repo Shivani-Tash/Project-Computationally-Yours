@@ -8,9 +8,9 @@
 
 **Three pieces of evidence.**
 
-1. Theorising the Contemporary Architectural Trends in the Context of the Twenty-First Century Variables, Maged Youssef (2026) (ref. 1)
-2. Building Appearance and Wellbeing: How Architectural Design Affects Public Emotion, Ruth Conroy Dalton et al. (2025) (ref. 2)
-3. A Review of the Effects of Architectural Stimuli on Human Psychology and Physiology, Philippe St-Jean, Osborne Grant Clark and Michael Jemtrud (2022) (ref. 3)
+1. Theorising the Contemporary Architectural Trends in the Context of the Twenty-First Century Variables, Maged Youssef (2026) [(ref. 1)](references.md#reference-1)
+2. Building Appearance and Wellbeing: How Architectural Design Affects Public Emotion, Ruth Conroy Dalton et al. (2025) [(ref. 2)](references.md#reference-2)
+3. A Review of the Effects of Architectural Stimuli on Human Psychology and Physiology, Philippe St-Jean, Osborne Grant Clark and Michael Jemtrud (2022) [(ref. 3)](references.md#reference-3)
 
 ## B · The displacement
 
