@@ -62,4 +62,4 @@ Because architectural designs are never experienced exactly as intended, all str
 
 ## G · Interlocutor
 
-[The five metaphors, the one kept, and what was wrong with the rest are in metaphors.md](metaphors.md)
+The five metaphors, the one kept, and what was wrong with the rest are in [metaphors.md](metaphors.md)
