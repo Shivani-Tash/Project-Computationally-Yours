@@ -8,10 +8,10 @@ I will create artworks showing Sejong as I know it, for those still building tod
 
 My concern is the visual monotony of cities and its lasting effects on people.
 
-My rules:
+**My rules:**
 
-- Changes in form must reflect changes in human emotion.
-- No structure may be shown in isolation.
-- All structures must be abstracted into geometric forms, never depicted realistically.
+1. The environment must never be treated as a passive background.
+2. Human forms must always interact with their surroundings.
+3. The environment must be represented through abstraction.
 
 I want people to consider what it means to live in the cities they build for a lifetime.
