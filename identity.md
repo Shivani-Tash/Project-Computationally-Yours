@@ -46,11 +46,11 @@ An architectural design is never experienced exactly as it was intended to be.
 
 **Three rules.**
 
-Because spaces influence how people feel, changes in architectural form must reflect changes in human emotion.
+1. Because spaces influence how people think, feel and behave, the environment must never be treated as a passive background.
 
-Because humans cannot be separated from their environment, no structure may be shown in isolation.
+2. Because human behaviour cannot be understood without considering the environment in which it takes place, human forms must always interact with their surroundings.
 
-Because architectural designs are never experienced exactly as intended, all structures must be abstracted into geometric forms rather than depicted realistically.
+3. Because an architectural design is never experienced exactly as intended, the environment must be represented through abstraction
 
 ## F · The distance
 
