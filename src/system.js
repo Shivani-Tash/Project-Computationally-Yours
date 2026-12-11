@@ -1,5 +1,9 @@
 // Accumulated Pressure: one fixed composition, measured in millimetres.
 export function draw(pen, p, chance, page) {
+  if (String(chance.seed) !== "1") {
+    drawVariation(pen, chance, page);
+    return;
+  }
   // Each presence is a small group of geometric parts: head, body and legs.
   const figures = [
     [ // Anxiety: a tilted head and an uneven, tense stance.
@@ -165,4 +169,84 @@ export function draw(pen, p, chance, page) {
   pen.path("M 481 343 C 478 363 463 375 444 376 C 425 378 408 367 403 351");
   pen.path("M 418 332 C 422 322 430 318 441 319 C 452 317 461 323 465 333");
   pen.path("M 466 343 C 463 353 455 359 444 360 C 433 362 424 355 421 348");
+}
+
+// Each seed composes one field and three related circular presences.
+function drawVariation(pen, chance, page) {
+  const cx = chance.range(150, 300), cy = chance.range(105, 240);
+  const phase = chance.range(0, 100);
+  const spacing = chance.range(4.3, 7.1), markSize = chance.range(28, 68);
+  const form = chance.range(2.0, 4.2), bend = chance.range(4, 13);
+  const inks = chance.pick([["#535864", "#77717c"], ["#4c525d", "#777d89"], ["#5a5661", "#89818a"]]);
+  // Gradient noise: neighbouring positions share a smooth Perlin-like field.
+  function gradient(x, y) {
+    const a = Math.sin(x * 127.1 + y * 311.7 + phase) * 43758.5453;
+    const angle = (a - Math.floor(a)) * Math.PI * 2;
+    return [Math.cos(angle), Math.sin(angle)];
+  }
+  function noise(x, y) {
+    const ix = Math.floor(x), iy = Math.floor(y), u = x - ix, v = y - iy;
+    const fade = t => t * t * t * (t * (t * 6 - 15) + 10);
+    const dot = (a, b) => { const g = gradient(ix + a, iy + b); return g[0] * (u - a) + g[1] * (v - b); };
+    const f = fade(u), h = fade(v);
+    return (dot(0, 0) * (1 - f) + dot(1, 0) * f) * (1 - h) +
+      (dot(0, 1) * (1 - f) + dot(1, 1) * f) * h;
+  }
+  const sites = [
+    { x: chance.range(60, 115), y: chance.range(100, 300) },
+    { x: chance.range(430, 525), y: chance.range(65, 210) },
+    { x: chance.range(300, 465), y: chance.range(305, 365) }
+  ];
+  if (chance.random() < 0.5) [sites[0], sites[1]] = [sites[1], sites[0]];
+  const people = sites.map((q, i) => ({ ...q, r: chance.range([19, 22, 26][i], [26, 30, 35][i]),
+    angle: chance.range(-0.5, 0.5), strength: chance.range(0.7, 1.25) }));
+  pen.fill("none");
+  for (let radius = chance.range(20, 52); radius < 600; radius += spacing + 0.6 * Math.sin(radius * 0.03)) {
+    const n = Math.max(8, Math.round(radius * Math.PI * 2 / markSize));
+    const secondary = Math.sin(radius * 0.02 + phase) > 0.35;
+    pen.layer(secondary ? "violet" : "blue-grey").stroke(inks[secondary ? 1 : 0]).weight(secondary ? 0.8 : 1.0);
+    for (let i = 0; i < n; i++) {
+      const a = (i + 0.21 * Math.floor(radius / 35)) * Math.PI * 2 / n;
+      const field = noise(Math.cos(a) * radius / 135 + 4, Math.sin(a) * radius / 135 + 4);
+      if (field > 0.22 || (Math.sin(a * 2 + radius * 0.012 + phase) > 0.96)) continue;
+      const length = Math.PI * 2 / n * (0.60 + 0.25 * (field + 0.5));
+      let run = [];
+      for (let j = 0; j <= 8; j++) {
+        const t = a + length * j / 8;
+        const c = Math.cos(t), s = Math.sin(t);
+        const scale = Math.pow(Math.abs(c) ** form + Math.abs(s) ** form, -1 / form);
+        const shift = bend * noise(c * radius / 175 + 9, s * radius / 175 + 9);
+        const x = cx + (radius + shift) * c * scale;
+        const y = cy + (radius + shift) * s * scale;
+        const clear = x >= 0 && x <= page.width && y >= 0 && y <= page.height &&
+          people.every(q => Math.hypot(x - q.x, y - q.y) > q.r + 2);
+        if (clear) run.push([x, y]);
+        else { if (run.length > 1) pen.polyline(run); run = []; }
+      }
+      if (run.length > 1) pen.polyline(run);
+    }
+  }
+  pen.layer("presences").stroke("#57515e").weight(1.05);
+  function arc(q, start, end, distance, bend) {
+    const points = [];
+    for (let i = 0; i <= 24; i++) {
+      const a = start + q.angle + (end - start) * i / 24;
+      const r = q.r * distance * (1 + bend * q.strength * noise(6 + Math.cos(a) * 1.3, 6 + Math.sin(a) * 1.3));
+      points.push([q.x + r * Math.cos(a), q.y + r * Math.sin(a)]);
+    }
+    pen.polyline(points);
+  }
+  const [anxiety, stress, depression] = people;
+  arc(anxiety, 0.15, 2.7, 1, 0.5); arc(anxiety, 3.0, 5.9, 1.03, 0.5);
+  arc(anxiety, 0.9, 2.5, 0.88, 0.4); arc(anxiety, 3.8, 5.5, 0.91, 0.4);
+  arc(stress, 0, Math.PI * 2, 1, 0.08);
+  for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2 + stress.angle;
+    const x = stress.x + stress.r * Math.cos(a), y = stress.y + stress.r * Math.sin(a);
+    pen.path(`M ${x} ${y} Q ${stress.x + stress.r * 0.7 * Math.cos(a + 0.5)} ${stress.y + stress.r * 0.7 * Math.sin(a + 0.5)} ${stress.x + stress.r * 0.27 * Math.cos(a + 0.8)} ${stress.y + stress.r * 0.27 * Math.sin(a + 0.8)}`);
+  }
+  for (let i = 0; i < 5; i++) {
+    arc(depression, 0.1 + i * 0.13, 2.8 + i * 0.08, 0.76 + i * 0.06, 0.22);
+    arc(depression, 3.25 + i * 0.08, 6.05 - i * 0.1, 0.77 + i * 0.06, 0.22);
+  }
 }

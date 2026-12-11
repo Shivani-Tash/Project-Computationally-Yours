@@ -4,7 +4,7 @@
 import { render, defaults, fileName } from "./core.js";
 
 var $ = function (id) { return document.getElementById(id); };
-var config, values, seed, sheetStart = 1, timer;
+var config, values, seed, sheetStart = 1, timer, sketch, previewVersion = 0;
 
 function readHash() {
   var h = new URLSearchParams(location.hash.slice(1)), v = {};
@@ -65,7 +65,29 @@ function draw() {
   var t0 = performance.now(), r;
   try { r = render(config, values, seed); }
   catch (e) { $("stage").innerHTML = '<p class="status">The system stopped with an error: ' + e.message + "</p>"; console.error(e); return; }
-  $("stage").innerHTML = r.svg;
+  // Keep the original seed as its exact SVG; show new works with p5.js.
+  var version = ++previewVersion;
+  if (sketch) { sketch.remove(); sketch = null; }
+  $("stage").innerHTML = "";
+  if (String(seed) === "1") $("stage").innerHTML = r.svg;
+  else {
+    var svgURL = URL.createObjectURL(new Blob([r.svg], { type: "image/svg+xml" }));
+    sketch = new p5(function (p) {
+      p.setup = function () {
+        var canvas = p.createCanvas(r.page.width * 2, r.page.height * 2);
+        canvas.elt.style.width = "100%";
+        canvas.elt.style.height = "auto";
+        p.noLoop();
+        p.loadImage(svgURL, function (img) {
+          URL.revokeObjectURL(svgURL);
+          if (version === previewVersion) p.image(img, 0, 0, p.width, p.height);
+        }, function () {
+          URL.revokeObjectURL(svgURL);
+          if (version === previewVersion) $("stage").innerHTML = r.svg;
+        });
+      };
+    }, $("stage"));
+  }
   var ms = Math.round(performance.now() - t0);
   $("status").textContent = "seed " + seed + " · " + r.count + " marks · " + r.page.width + " × " + r.page.height + " mm · " + ms + " ms";
   $("seed").value = seed;
@@ -162,6 +184,10 @@ fetch("config/params.json", { cache: "no-store" }).then(function (r) { return r.
   buildControls(); draw();
 
   $("seed").addEventListener("change", function () { setSeed($("seed").value.trim() || "1"); });
+  $("seed").addEventListener("input", function () {
+    var next = $("seed").value.trim();
+    if (next) { seed = next; schedule(); }
+  });
   $("seed-prev").addEventListener("click", function () { var n = parseInt(seed, 10); setSeed(isNaN(n) ? 1 : Math.max(1, n - 1)); });
   $("seed-next").addEventListener("click", function () { var n = parseInt(seed, 10); setSeed(isNaN(n) ? 1 : n + 1); });
   $("seed-rand").addEventListener("click", function () { setSeed(1 + Math.floor(Math.random() * 99999)); });
