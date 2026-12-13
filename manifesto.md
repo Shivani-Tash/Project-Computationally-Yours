@@ -1,17 +1,11 @@
 # Manifesto
 
-I don’t believe a city should be built without thinking about the people who will live in it.
+I believe that the environments we build should consider their long term impact on people’s lives rather than focusing solely on functionality and cost.
 
-I live in Sejong in 2105, where concrete forms repeat street after street. What began as a way to build quickly and cut costs now shapes residents’ lives. Through my work, I see how deeply these surroundings affect how people feel and experience the world.
+I live in Sejong in 2105, where visual monotony has become part of everyday life. As an environmental psychologist, I see how the spaces people live in are connected to their emotional wellbeing. Through my artwork, I aim to show how visual monotony contributes to stress, anxiety, depression and mental fatigue.
 
-I will create artworks showing Sejong as I know it, for those still building today’s cities. I want them to see where these choices can lead.
+I will use abstraction rather than depict the city literally, focusing on geometric forms, the environment, the emotions and human presence. I want these elements to communicate how surroundings shape people’s experiences, rather than treating human presence as separate from the environment. I believe people cannot be understood separately from the spaces they inhabit, just as a space cannot be understood only by how it was intended to function.
 
-My concern is the visual monotony of cities and its lasting effects on people.
+I want my work to encourage people to consider not only what their designs achieve, but also how they affect the people who live within them.
 
-**My rules:**
-
-1. The environment must never be treated as a passive background.
-2. Human forms must always interact with their surroundings.
-3. The environment must be represented through abstraction.
-
-I want people to consider what it means to live in the cities they build for a lifetime.
+Computationally Yours
