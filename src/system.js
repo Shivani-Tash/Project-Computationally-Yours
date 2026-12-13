@@ -192,12 +192,19 @@ function drawVariation(pen, chance, page) {
     return (dot(0, 0) * (1 - f) + dot(1, 0) * f) * (1 - h) +
       (dot(0, 1) * (1 - f) + dot(1, 1) * f) * h;
   }
-  const sites = [
-    { x: chance.range(60, 115), y: chance.range(100, 300) },
-    { x: chance.range(430, 525), y: chance.range(65, 210) },
-    { x: chance.range(300, 465), y: chance.range(305, 365) }
-  ];
-  if (chance.random() < 0.5) [sites[0], sites[1]] = [sites[1], sites[0]];
+  // All three can occupy any part of the sheet. Choose from several seeded
+  // candidates, keeping enough room between them and away from the edges.
+  const sites = [];
+  for (let i = 0; i < 3; i++) {
+    let best, bestDistance = -1;
+    for (let attempt = 0; attempt < 20; attempt++) {
+      const candidate = { x: chance.range(55, page.width - 55), y: chance.range(55, page.height - 55) };
+      const distance = sites.length ? Math.min(...sites.map(q => Math.hypot(q.x - candidate.x, q.y - candidate.y))) : Infinity;
+      if (distance > bestDistance) { best = candidate; bestDistance = distance; }
+      if (distance >= 135) break;
+    }
+    sites.push(best);
+  }
   const people = sites.map((q, i) => ({ ...q, r: chance.range([19, 22, 26][i], [26, 30, 35][i]),
     angle: chance.range(-0.5, 0.5), strength: chance.range(0.7, 1.25) }));
   pen.fill("none");
@@ -239,14 +246,43 @@ function drawVariation(pen, chance, page) {
   const [anxiety, stress, depression] = people;
   arc(anxiety, 0.15, 2.7, 1, 0.5); arc(anxiety, 3.0, 5.9, 1.03, 0.5);
   arc(anxiety, 0.9, 2.5, 0.88, 0.4); arc(anxiety, 3.8, 5.5, 0.91, 0.4);
-  arc(stress, 0, Math.PI * 2, 1, 0.08);
-  for (let i = 0; i < 4; i++) {
-    const a = i * Math.PI / 2 + stress.angle;
-    const x = stress.x + stress.r * Math.cos(a), y = stress.y + stress.r * Math.sin(a);
-    pen.path(`M ${x} ${y} Q ${stress.x + stress.r * 0.7 * Math.cos(a + 0.5)} ${stress.y + stress.r * 0.7 * Math.sin(a + 0.5)} ${stress.x + stress.r * 0.27 * Math.cos(a + 0.8)} ${stress.y + stress.r * 0.27 * Math.sin(a + 0.8)}`);
+  // A faint original circle remains while unequal arcs turn inward.
+  pen.stroke("#a5a0a8").weight(0.7);
+  arc(stress, 0, Math.PI * 2, 1, 0.03);
+  pen.stroke("#57515e").weight(1.05);
+  const originalFolds = chance.int(3, 5);
+  const foldOffset = chance.range(-0.25, 0.25);
+  // Keep the other presence's seeded choices unchanged while giving stress
+  // its own uneven distribution of depth, direction and arc length.
+  const choices = [];
+  for (let i = 0; i < originalFolds; i++) choices.push([chance.range(-0.14, 0.14), chance.range(0.2, 0.52), chance.range(0.55, 1.05)]);
+  // The outline itself folds inward. Uneven widths, depths and positions
+  // create compression without spokes or a continuous spiral.
+  const folds = choices.map((choice, i) => ({
+    angle: stress.angle + foldOffset + i * Math.PI * 2 / originalFolds + choice[0] * 3,
+    depth: 0.28 + (0.52 - choice[1]) * 0.95,
+    width: 0.27 + (choice[2] - 0.55) * 0.8
+  }));
+  const contour = [];
+  for (let i = 0; i < 128; i++) {
+    const a = i * Math.PI * 2 / 128;
+    let inward = 0;
+    for (const fold of folds) {
+      const d = Math.atan2(Math.sin(a - fold.angle), Math.cos(a - fold.angle));
+      inward += fold.depth * Math.exp(-0.5 * (d / fold.width) ** 2);
+    }
+    const r = stress.r * Math.max(0.27, 0.95 - inward);
+    contour.push([stress.x + r * Math.cos(a), stress.y + r * Math.sin(a)]);
   }
-  for (let i = 0; i < 5; i++) {
-    arc(depression, 0.1 + i * 0.13, 2.8 + i * 0.08, 0.76 + i * 0.06, 0.22);
-    arc(depression, 3.25 + i * 0.08, 6.05 - i * 0.1, 0.77 + i * 0.06, 0.22);
+  pen.polyline(contour, true);
+  // Uneven layers accumulate around a vacant interior, never as a solid disk.
+  const layers = chance.int(4, 7);
+  const gap = chance.range(0.18, 0.5);
+  for (let i = 0; i < layers; i++) {
+    const start = chance.range(-0.18, 0.18);
+    const finish = chance.range(-0.14, 0.14);
+    const distance = 0.68 + i * 0.055;
+    arc(depression, start, Math.PI - gap + finish, distance, 0.18);
+    arc(depression, Math.PI + gap + start, Math.PI * 2 + finish, distance + 0.015, 0.18);
   }
 }
