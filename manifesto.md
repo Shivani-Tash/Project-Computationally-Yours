@@ -9,3 +9,5 @@ I will use abstraction rather than depict the city literally, focusing on geomet
 I want my work to encourage people to consider not only what their designs achieve, but also how they affect the people who live within them.
 
 Computationally Yours
+
+Aurora Park
