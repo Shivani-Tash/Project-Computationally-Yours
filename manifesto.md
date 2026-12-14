@@ -1,6 +1,6 @@
 # Manifesto
 
-I believe that the environments we build should consider their long term impact on people’s lives rather than focusing solely on functionality and cost.
+I was here before anyone understood. I believe that the environments we build should consider their long term impact on people’s lives rather than focusing solely on functionality and cost.
 
 I live in Sejong in 2105, where visual monotony has become part of everyday life. As an environmental psychologist, I see how the spaces people live in are connected to their emotional wellbeing. Through my artwork, I aim to show how visual monotony contributes to stress, anxiety, depression and mental fatigue.
 
