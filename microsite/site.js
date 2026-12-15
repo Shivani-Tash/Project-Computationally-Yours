@@ -11,3 +11,18 @@ navigation.addEventListener('click', event => {
     navigation.classList.remove('is-open');
   }
 });
+
+const viewer = document.querySelector('.art-viewer');
+const viewerImage = viewer.querySelector('img');
+document.querySelectorAll('.gallery-item').forEach(button => {
+  button.addEventListener('click', () => {
+    const image = button.querySelector('img');
+    viewerImage.src = image.src;
+    viewerImage.alt = image.alt;
+    viewer.showModal();
+  });
+});
+viewer.querySelector('.viewer-close').addEventListener('click', () => viewer.close());
+viewer.addEventListener('click', event => {
+  if (event.target === viewer) viewer.close();
+});
