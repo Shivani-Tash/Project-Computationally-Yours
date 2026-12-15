@@ -12,4 +12,4 @@ Computationally Yours
 
 Aurora Park
 
-[Environmental Psycjologist]
+[Environmental Psychologist]
